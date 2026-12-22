@@ -1,0 +1,102 @@
+/* Own Your Energy Coaching - small additions to Tailwind */
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id],
+main[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Hero background: soft brand gradients (no image files) */
+.hero-bg {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(232, 163, 90, 0.22), transparent 60%),
+    radial-gradient(50rem 30rem at -10% 110%, rgba(47, 107, 94, 0.16), transparent 60%),
+    linear-gradient(180deg, #f7f4ee 0%, #f2eee5 100%);
+}
+
+/* Decorative concentric rings in the hero */
+.energy-rings {
+  position: relative;
+  width: 100%;
+  max-width: 22rem;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+}
+
+.energy-rings span {
+  position: absolute;
+  border-radius: 9999px;
+}
+
+.energy-rings .r1 {
+  inset: 0;
+  background: radial-gradient(circle at 35% 30%, rgba(232, 163, 90, 0.55), rgba(232, 163, 90, 0.12) 55%, transparent 72%);
+}
+
+.energy-rings .r2 {
+  inset: 10%;
+  border: 1px solid rgba(47, 107, 94, 0.28);
+}
+
+.energy-rings .r3 {
+  inset: 22%;
+  border: 1px solid rgba(47, 107, 94, 0.4);
+}
+
+.energy-rings .r4 {
+  inset: 34%;
+  background: radial-gradient(circle at 40% 35%, #3d8676, #2f6b5e 60%, #24544a);
+  box-shadow: 0 1.5rem 3rem -1rem rgba(31, 42, 46, 0.35);
+}
+
+.energy-rings .r5 {
+  width: 9%;
+  height: 9%;
+  top: 14%;
+  right: 20%;
+  background: #e8a35a;
+}
+
+/* Dialogs */
+dialog.site-modal {
+  border: 0;
+  padding: 0;
+  max-height: 88vh;
+  width: min(44rem, calc(100% - 2rem));
+  border-radius: 1rem;
+  color: #1f2a2e;
+  background: #ffffff;
+  box-shadow: 0 2rem 4rem -1rem rgba(31, 42, 46, 0.45);
+}
+
+dialog.site-modal::backdrop {
+  background: rgba(31, 42, 46, 0.62);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Consistent visible focus */
+:focus-visible {
+  outline: 3px solid #e8a35a;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
